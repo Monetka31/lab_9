@@ -1,0 +1,11 @@
+@startuml
+left to right direction
+skinparam shadowing false
+rectangle "Браузер\nHTML, CSS и JavaScript" as client
+rectangle "PHP\nМаршруты, проверка токена и ролей" as server
+rectangle "Репозитории PDO\nПодготовленные запросы" as repositories
+database "PostgreSQL 16\nОфис, сотрудники, брони,\nпользователи и токены" as db
+client --> server : fetch /api, JSON, Bearer
+server --> repositories : чтение и запись
+repositories --> db : SQL и параметры
+@enduml

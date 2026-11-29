@@ -1,0 +1,25 @@
+@startuml
+hide footbox
+skinparam shadowing false
+actor "Пользователь" as user
+participant "Браузер" as browser
+participant "PHP API" as api
+database "PostgreSQL" as db
+user -> browser : Вводит почту и пароль
+browser -> api : POST /api/auth/login
+api -> db : Ищет пользователя
+db --> api : Учётная запись и хеш пароля
+api -> api : Проверяет пароль
+alt Пароль верный
+  api -> db : Записывает SHA-256 токена и срок
+  api --> browser : 200, токен и роль
+  browser -> api : GET /api/bookings + Bearer
+  api -> db : Проверяет хеш, срок и права
+  api --> browser : 200, список бронирований
+  browser -> api : POST /api/auth/logout
+  api -> db : Удаляет хеш токена
+  api --> browser : 204
+else Пароль неверный
+  api --> browser : 401
+end
+@enduml
