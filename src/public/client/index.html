@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бронирование рабочих мест</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <strong>Бронирование рабочих мест</strong>
+    <div id="session" hidden><span id="session-user"></span> <button id="logout">Выйти</button></div>
+  </header>
+  <main class="container">
+    <section id="login-panel" class="card login-card">
+      <h1>Вход</h1>
+      <p id="login-note" class="message" role="status" hidden></p>
+      <form id="login-form">
+        <label for="email">Электронная почта</label>
+        <input id="email" type="email" autocomplete="username" required>
+        <label for="password">Пароль</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button class="primary">Войти</button>
+      </form>
+      <p class="demo">Учебный доступ · ivanov@example.com или smirnova@example.com · пароль 123456</p>
+    </section>
+
+    <section id="office" hidden>
+      <h1>Бронирования</h1>
+      <form id="booking-form" class="card" novalidate>
+        <h2>Новая бронь</h2>
+        <div class="form-grid">
+          <div><label for="workspace">Рабочее место</label><select id="workspace" name="workspace_id"></select></div>
+          <div id="employee-field"><label for="employee">Сотрудник</label><select id="employee" name="employee_id"></select></div>
+          <div><label for="date">Дата</label><input id="date" name="booking_date" type="date"></div>
+          <div><label for="slot">Время</label><select id="slot" name="time_slot">
+            <option value="full_day">Весь день</option><option value="morning">Утро</option>
+            <option value="afternoon">Вторая половина дня</option>
+          </select></div>
+        </div>
+        <p id="form-note" class="message" role="status" hidden></p>
+        <button class="primary" id="submit-booking" disabled>Забронировать</button>
+      </form>
+
+      <h2>Список броней</h2>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Поиск по месту или сотруднику" aria-label="Поиск по месту или сотруднику">
+        <select id="status" aria-label="Статус">
+          <option value="">Все статусы</option><option value="new">Новые</option>
+          <option value="confirmed">Подтверждённые</option><option value="cancelled">Отменённые</option>
+        </select>
+        <select id="sort" aria-label="Порядок списка"><option value="newest">Сначала новые</option><option value="date">По дате</option></select>
+        <button id="refresh">Обновить</button>
+      </div>
+      <p id="list-note" class="message" role="status" hidden></p>
+      <div class="table-wrap">
+        <table id="booking-table" hidden>
+          <thead><tr><th>№</th><th>Место</th><th>Сотрудник</th><th>Дата и время</th><th>Статус</th><th>Действия</th></tr></thead>
+          <tbody id="booking-rows"></tbody>
+        </table>
+      </div>
+      <p>Броней в списке: <strong id="count">0</strong></p>
+    </section>
+  </main>
+</body>
+</html>

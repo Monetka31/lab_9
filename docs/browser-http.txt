@@ -1,0 +1,29 @@
+Chrome · HTTP-запросы клиента
+
+POST /api/auth/login → 401
+POST /api/auth/login → 200
+GET /api/workspaces → 200
+GET /api/employees → 200
+GET /api/bookings?sort=newest → 200
+GET /api/bookings?sort=newest&q=%D0%B0%D0%BB%D1%82%D0%B0%D0%B9 → 200
+GET /api/bookings?sort=newest&status=confirmed&q=%D0%B0%D0%BB%D1%82%D0%B0%D0%B9 → 200
+POST /api/bookings → 422
+POST /api/bookings → 201
+GET /api/bookings?sort=newest → 200
+PATCH /api/bookings/8 → 200
+GET /api/bookings?sort=newest → 200
+DELETE /api/bookings/8 → 204
+GET /api/bookings?sort=newest → 200
+POST /api/auth/logout → 204
+POST /api/auth/login → 200
+GET /api/workspaces → 200
+GET /api/bookings?sort=newest → 200
+GET /api/bookings?sort=newest → 401
+POST /api/auth/login → 200
+GET /api/workspaces → 200
+GET /api/bookings?sort=newest → 200
+GET /api/employees → 200
+GET /api/bookings?sort=newest → 200
+
+Отдельный прогон с остановкой PostgreSQL
+GET /api/bookings?sort=newest → 503
